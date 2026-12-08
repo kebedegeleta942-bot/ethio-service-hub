@@ -1,0 +1,6 @@
+{
+  "name": "ETHIO SERVICEHUB",
+  "description": "Ethiopia's premier local service marketplace connecting customers with verified professionals across home repair, tech, events, and trade services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
