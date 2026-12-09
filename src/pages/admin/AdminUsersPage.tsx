@@ -83,15 +83,15 @@ export const AdminUsersPage: React.FC = () => {
       {/* Users Table */}
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
-          <table className="w-full text-xs text-left">
+          <table className="table-modern w-full text-xs text-left">
             <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 uppercase tracking-wider font-semibold">
               <tr>
-                <th className="py-3 px-4">User</th>
-                <th className="py-3 px-4">Role</th>
-                <th className="py-3 px-4">Phone / City</th>
-                <th className="py-3 px-4">Joined Date</th>
-                <th className="py-3 px-4 text-center">Status</th>
-                <th className="py-3 px-4 text-right">Action</th>
+                <th scope="col" className="py-3 px-4">User</th>
+                <th scope="col" className="py-3 px-4">Role</th>
+                <th scope="col" className="py-3 px-4">Phone / City</th>
+                <th scope="col" className="py-3 px-4">Joined Date</th>
+                <th scope="col" className="py-3 px-4 text-center">Status</th>
+                <th scope="col" className="py-3 px-4 text-right">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">

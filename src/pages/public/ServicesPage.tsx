@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
+import { PageHero } from '../../components/common/PageHero';
 import { Link } from 'react-router-dom';
 import { useData } from '../../context/DataContext';
 import { Search, ArrowRight, Layers } from 'lucide-react';
-import {
-  Zap, Wrench, Car, Laptop, Smartphone, Sparkles, Cpu, Hammer, Paintbrush,
-  HardHat, BookOpen, Camera, PartyPopper, Truck, Scissors, Printer, Palette
+import { 
+  Zap, Wrench, Car, Laptop, Smartphone, Sparkles, Cpu, Hammer, Paintbrush, 
+  HardHat, BookOpen, Camera, PartyPopper, Truck, Scissors, Printer, Palette 
 } from 'lucide-react';
 
 export const ServicesPage: React.FC = () => {
@@ -37,11 +38,11 @@ export const ServicesPage: React.FC = () => {
   };
 
   const filteredCategories = categories.filter(c => {
-    const matchesQuery = c.name.toLowerCase().includes(query.toLowerCase()) ||
+    const matchesQuery = c.name.toLowerCase().includes(query.toLowerCase()) || 
       c.description.toLowerCase().includes(query.toLowerCase()) ||
       c.nameAm.includes(query) ||
       c.nameOm.toLowerCase().includes(query.toLowerCase());
-
+    
     if (filterMode === 'popular') {
       return matchesQuery && c.popular;
     }
@@ -49,16 +50,13 @@ export const ServicesPage: React.FC = () => {
   });
 
   return (
+    <>
+      <PageHero
+        eyebrow="Services"
+        title="All Service Categories"
+        subtitle="Browse all 18 professional service domains available across Adama and major Ethiopian cities."
+      />
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 text-left">
-      {/* Page Header */}
-      <div className="max-w-2xl space-y-2">
-        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          All Service Categories
-        </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          Browse all 18 professional service domains available across Adama and major Ethiopian cities.
-        </p>
-      </div>
 
       {/* Filter & Search Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
@@ -137,5 +135,6 @@ export const ServicesPage: React.FC = () => {
         ))}
       </div>
     </div>
+    </>
   );
 };

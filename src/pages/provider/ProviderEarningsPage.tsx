@@ -4,15 +4,15 @@ import { useData } from '../../context/DataContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../context/ToastContext';
 import { Button } from '../../components/common/Button';
-import {
-  Wallet,
-  ArrowUpRight,
-  Clock,
-  AlertCircle,
-  CheckCircle2,
-  CreditCard,
-  Sparkles,
-  ShieldCheck,
+import { 
+  Wallet, 
+  ArrowUpRight, 
+  Clock, 
+  AlertCircle, 
+  CheckCircle2, 
+  CreditCard, 
+  Sparkles, 
+  ShieldCheck, 
   Receipt,
   Download,
   Info
@@ -28,8 +28,8 @@ export const ProviderEarningsPage: React.FC = () => {
   const [currentPlan, setCurrentPlan] = useState<'free' | 'pro' | 'business'>('pro');
 
   const currentProvider = providers.find(p => p.userId === user?.id) || providers[0];
-  const completedJobs = bookings.filter(b =>
-    b.providerId === currentProvider.id &&
+  const completedJobs = bookings.filter(b => 
+    b.providerId === currentProvider.id && 
     (b.status === 'COMPLETED' || b.status === 'PAYMENT_SETTLED_MANUALLY' || b.status === 'REVIEWED')
   );
 
@@ -201,15 +201,15 @@ export const ProviderEarningsPage: React.FC = () => {
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-xs text-left">
+              <table className="table-modern w-full text-xs text-left">
                 <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 uppercase tracking-wider font-semibold">
                   <tr>
-                    <th className="py-3 px-4">Client</th>
-                    <th className="py-3 px-4">Service</th>
-                    <th className="py-3 px-4">Initial Estimate</th>
-                    <th className="py-3 px-4">Agreed Settlement</th>
-                    <th className="py-3 px-4">Direct Channel</th>
-                    <th className="py-3 px-4 text-center">Status</th>
+                    <th scope="col" className="py-3 px-4">Client</th>
+                    <th scope="col" className="py-3 px-4">Service</th>
+                    <th scope="col" className="py-3 px-4">Initial Estimate</th>
+                    <th scope="col" className="py-3 px-4">Agreed Settlement</th>
+                    <th scope="col" className="py-3 px-4">Direct Channel</th>
+                    <th scope="col" className="py-3 px-4 text-center">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -381,15 +381,15 @@ export const ProviderEarningsPage: React.FC = () => {
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-xs text-left">
+              <table className="table-modern w-full text-xs text-left">
                 <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 uppercase tracking-wider font-semibold">
                   <tr>
-                    <th className="py-3 px-4">Date</th>
-                    <th className="py-3 px-4">Description</th>
-                    <th className="py-3 px-4">Reference</th>
-                    <th className="py-3 px-4">Payment Method</th>
-                    <th className="py-3 px-4 text-right">Fee (ETB)</th>
-                    <th className="py-3 px-4 text-center">Status</th>
+                    <th scope="col" className="py-3 px-4">Date</th>
+                    <th scope="col" className="py-3 px-4">Description</th>
+                    <th scope="col" className="py-3 px-4">Reference</th>
+                    <th scope="col" className="py-3 px-4">Payment Method</th>
+                    <th scope="col" className="py-3 px-4 text-right">Fee (ETB)</th>
+                    <th scope="col" className="py-3 px-4 text-center">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">

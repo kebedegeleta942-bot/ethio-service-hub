@@ -2,22 +2,20 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import { MapPin, Phone, Mail, ShieldCheck } from 'lucide-react';
+import { BrandLogo } from '../common/BrandLogo';
 
 export const Footer: React.FC = () => {
   const { t } = useLanguage();
 
   return (
-    <footer className="bg-slate-900 text-slate-400 border-t border-slate-800 text-left">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <footer className="relative bg-slate-950 text-slate-400 text-left overflow-hidden">
+      <div className="tricolor-bar" aria-hidden="true" />
+      <div className="absolute inset-0 pattern-tilet opacity-40 pointer-events-none" aria-hidden="true" />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-2">
-              <span className="text-xl">🇪🇹</span>
-              <span className="text-lg font-extrabold text-white tracking-tight">
-                ETHIO SERVICEHUB
-              </span>
-            </div>
+            <BrandLogo inverted />
             <p className="text-xs sm:text-sm text-slate-400 max-w-sm leading-relaxed">
               Ethiopia's premier marketplace connecting households and businesses with certified local trade professionals, technicians, and everyday services. Starting in Adama, scaling across Ethiopia.
             </p>

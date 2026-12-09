@@ -1,4 +1,5 @@
 import React from 'react';
+import { PageHero } from '../../components/common/PageHero';
 import { Link } from 'react-router-dom';
 import { Search, CheckCircle2, ShieldCheck, CreditCard, Star, ArrowRight, HelpCircle } from 'lucide-react';
 import { Button } from '../../components/common/Button';
@@ -51,19 +52,13 @@ export const HowItWorksPage: React.FC = () => {
   ];
 
   return (
+    <>
+      <PageHero
+        eyebrow="How It Works"
+        title="Reliable Ethiopian Services Made Simple & Transparent"
+        subtitle="From emergency electrical repairs in Bole Sub-city to home appliance servicing across Adama, here is how ServiceHub connects you with vetted specialists."
+      />
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16 text-left">
-      {/* Hero Header */}
-      <div className="max-w-3xl space-y-4">
-        <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
-          How It Works
-        </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          Reliable Ethiopian Services Made Simple & Transparent
-        </h1>
-        <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          From emergency electrical repairs in Bole Sub-city to home appliance servicing across Adama, here is how ServiceHub connects you with vetted specialists.
-        </p>
-      </div>
 
       {/* 4 Steps */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -138,5 +133,6 @@ export const HowItWorksPage: React.FC = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };

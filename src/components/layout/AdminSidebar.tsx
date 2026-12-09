@@ -2,23 +2,23 @@ import React, { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
-import {
-  LayoutDashboard,
-  BarChart3,
-  Users,
-  Briefcase,
-  Building2,
-  Layers,
-  Wrench,
-  Calendar,
-  ShieldCheck,
-  Star,
-  AlertTriangle,
-  CreditCard,
-  Settings,
-  LogOut,
-  ChevronLeft,
-  ChevronRight,
+import { 
+  LayoutDashboard, 
+  BarChart3, 
+  Users, 
+  Briefcase, 
+  Building2, 
+  Layers, 
+  Wrench, 
+  Calendar, 
+  ShieldCheck, 
+  Star, 
+  AlertTriangle, 
+  CreditCard, 
+  Settings, 
+  LogOut, 
+  ChevronLeft, 
+  ChevronRight, 
   HelpCircle,
   ExternalLink,
   ShieldAlert,
@@ -79,18 +79,18 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
     {
       title: 'TRUST & SAFETY',
       items: [
-        {
-          label: 'Verification',
-          path: '/admin/verifications',
-          icon: ShieldCheck,
+        { 
+          label: 'Verification', 
+          path: '/admin/verifications', 
+          icon: ShieldCheck, 
           badge: pendingVerifs > 0 ? pendingVerifs : undefined,
           badgeVariant: 'amber'
         },
         { label: 'Reviews', path: '/admin/reviews', icon: Star },
-        {
-          label: 'Complaints',
-          path: '/admin/complaints',
-          icon: AlertTriangle,
+        { 
+          label: 'Complaints', 
+          path: '/admin/complaints', 
+          icon: AlertTriangle, 
           badge: openComplaints > 0 ? openComplaints : undefined,
           badgeVariant: 'rose'
         }
@@ -123,11 +123,12 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
 
   return (
     <aside
+      aria-label="Admin navigation"
       className={`bg-slate-900 border-r border-slate-800 text-white flex flex-col shrink-0 transition-all duration-300 select-none ${
         isCollapsed ? 'w-20' : 'w-64'
       } ${
-        isMobileDrawer
-          ? 'fixed inset-y-0 left-0 z-50 shadow-2xl h-full'
+        isMobileDrawer 
+          ? 'relative h-full w-full' 
           : 'min-h-[calc(100vh-4rem)] sticky top-16 h-[calc(100vh-4rem)]'
       }`}
     >
@@ -169,7 +170,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       </div>
 
       {/* Navigation Groups */}
-      <nav className="p-3 space-y-5 flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-slate-700">
+      <nav aria-label="Admin sections" className="p-3 space-y-5 flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-slate-700">
         {sections.map(section => (
           <div key={section.title} className="space-y-1">
             {/* Section Label */}
@@ -190,6 +191,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                     to={item.path}
                     end={item.exact}
                     onClick={handleLinkClick}
+                    aria-label={isCollapsed ? item.label : undefined}
                     className={({ isActive }) =>
                       `flex items-center ${
                         isCollapsed ? 'justify-center px-0 py-2.5' : 'justify-between px-3 py-2'

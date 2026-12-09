@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { PageHero } from '../../components/common/PageHero';
 import { useParams, Link } from 'react-router-dom';
 import { useData } from '../../context/DataContext';
 import { ProviderCard } from '../../components/provider/ProviderCard';
@@ -17,7 +18,7 @@ export const CategoryDetailPage: React.FC = () => {
 
   let matchingProviders = providers.filter(p => p.category === category.slug || p.category === category.id);
   if (selectedArea !== 'all') {
-    matchingProviders = matchingProviders.filter(p =>
+    matchingProviders = matchingProviders.filter(p => 
       p.serviceAreas.some(a => a.toLowerCase().includes(selectedArea.toLowerCase()))
     );
   }
@@ -25,29 +26,21 @@ export const CategoryDetailPage: React.FC = () => {
   const areas = ['All Areas', 'Bole Sub-city', 'Kebele 02 (Center)', 'Posta Bet', 'Wonji Road', 'Boku Shenen'];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 text-left">
-      {/* Breadcrumb */}
-      <div>
+    <>
+      <PageHero
+        eyebrow={`${category.nameAm} · ${category.nameOm}`}
+        title={category.name}
+        subtitle={category.description}
+      >
         <Link
           to="/services"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline mb-3"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/90 hover:text-white hover:underline"
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
+          <ArrowLeft className="w-4 h-4" />
           <span>Back to All Categories</span>
         </Link>
-
-        <div className="max-w-2xl space-y-2">
-          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            {category.name}
-          </h1>
-          <p className="text-xs font-medium text-slate-500">
-            {category.nameAm} · {category.nameOm}
-          </p>
-          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            {category.description}
-          </p>
-        </div>
-      </div>
+      </PageHero>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 text-left">
 
       {/* Filter by Area in Adama */}
       <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-200 dark:border-slate-800">
@@ -103,5 +96,6 @@ export const CategoryDetailPage: React.FC = () => {
         provider={bookingProvider}
       />
     </div>
+    </>
   );
 };

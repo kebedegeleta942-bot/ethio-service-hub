@@ -40,15 +40,15 @@ export const AdminProvidersPage: React.FC = () => {
 
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
-          <table className="w-full text-xs text-left">
+          <table className="table-modern w-full text-xs text-left">
             <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 uppercase tracking-wider font-semibold">
               <tr>
-                <th className="py-3 px-4">Provider / Owner</th>
-                <th className="py-3 px-4">Category</th>
-                <th className="py-3 px-4">Rating</th>
-                <th className="py-3 px-4">Completed Jobs</th>
-                <th className="py-3 px-4">Estimated Starting Price</th>
-                <th className="py-3 px-4 text-center">Verified</th>
+                <th scope="col" className="py-3 px-4">Provider / Owner</th>
+                <th scope="col" className="py-3 px-4">Category</th>
+                <th scope="col" className="py-3 px-4">Rating</th>
+                <th scope="col" className="py-3 px-4">Completed Jobs</th>
+                <th scope="col" className="py-3 px-4">Estimated Starting Price</th>
+                <th scope="col" className="py-3 px-4 text-center">Verified</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">

@@ -2,23 +2,28 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
-import {
-  LayoutDashboard,
-  Inbox,
-  Calendar,
-  Wrench,
-  Image,
-  MessageSquare,
-  Star,
-  Wallet,
-  BarChart3,
-  User,
-  Settings,
+import { 
+  LayoutDashboard, 
+  Inbox, 
+  Calendar, 
+  Wrench, 
+  Image, 
+  MessageSquare, 
+  Star, 
+  Wallet, 
+  BarChart3, 
+  User, 
+  Settings, 
   LogOut,
   ShieldCheck
 } from 'lucide-react';
 
-export const ProviderSidebar: React.FC = () => {
+interface SidebarProps {
+  /** Called after a link is clicked, e.g. to close the mobile drawer. */
+  onNavigate?: () => void;
+}
+
+export const ProviderSidebar: React.FC<SidebarProps> = ({ onNavigate }) => {
   const { user, logout } = useAuth();
   const { bookings, providers } = useData();
 
@@ -40,7 +45,7 @@ export const ProviderSidebar: React.FC = () => {
   ];
 
   return (
-    <aside className="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col shrink-0 min-h-[calc(100vh-4rem)] text-left">
+    <aside aria-label="Dashboard navigation" className="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col shrink-0 min-h-[calc(100vh-4rem)] text-left">
       <div className="p-5 border-b border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-3">
           <img
@@ -65,7 +70,7 @@ export const ProviderSidebar: React.FC = () => {
         </div>
       </div>
 
-      <nav className="p-3 space-y-1 flex-1 overflow-y-auto">
+      <nav aria-label="Dashboard sections" className="p-3 space-y-1 flex-1 overflow-y-auto">
         {links.map(link => {
           const Icon = link.icon;
           return (
@@ -73,6 +78,7 @@ export const ProviderSidebar: React.FC = () => {
               key={link.path}
               to={link.path}
               end={link.exact}
+              onClick={onNavigate}
               className={({ isActive }) =>
                 `flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors ${
                   isActive

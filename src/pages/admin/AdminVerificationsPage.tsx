@@ -52,16 +52,16 @@ export const AdminVerificationsPage: React.FC = () => {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-xs text-left">
+          <table className="table-modern w-full text-xs text-left">
             <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 uppercase tracking-wider font-semibold">
               <tr>
-                <th className="py-3 px-4">Provider / Business</th>
-                <th className="py-3 px-4">Document Type</th>
-                <th className="py-3 px-4">Number / ID</th>
-                <th className="py-3 px-4">City</th>
-                <th className="py-3 px-4">Submitted</th>
-                <th className="py-3 px-4 text-center">Status</th>
-                <th className="py-3 px-4 text-right">Actions</th>
+                <th scope="col" className="py-3 px-4">Provider / Business</th>
+                <th scope="col" className="py-3 px-4">Document Type</th>
+                <th scope="col" className="py-3 px-4">Number / ID</th>
+                <th scope="col" className="py-3 px-4">City</th>
+                <th scope="col" className="py-3 px-4">Submitted</th>
+                <th scope="col" className="py-3 px-4 text-center">Status</th>
+                <th scope="col" className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">

@@ -2,19 +2,24 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
-import {
-  LayoutDashboard,
-  Calendar,
-  Heart,
-  MessageSquare,
-  Bell,
-  Star,
-  User,
-  Settings,
-  LogOut
+import { 
+  LayoutDashboard, 
+  Calendar, 
+  Heart, 
+  MessageSquare, 
+  Bell, 
+  Star, 
+  User, 
+  Settings, 
+  LogOut 
 } from 'lucide-react';
 
-export const CustomerSidebar: React.FC = () => {
+interface SidebarProps {
+  /** Called after a link is clicked, e.g. to close the mobile drawer. */
+  onNavigate?: () => void;
+}
+
+export const CustomerSidebar: React.FC<SidebarProps> = ({ onNavigate }) => {
   const { user, logout } = useAuth();
   const { notifications, conversations } = useData();
 
@@ -33,7 +38,7 @@ export const CustomerSidebar: React.FC = () => {
   ];
 
   return (
-    <aside className="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col shrink-0 min-h-[calc(100vh-4rem)] text-left">
+    <aside aria-label="Dashboard navigation" className="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col shrink-0 min-h-[calc(100vh-4rem)] text-left">
       {/* User profile chip */}
       <div className="p-5 border-b border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-3">
@@ -55,7 +60,7 @@ export const CustomerSidebar: React.FC = () => {
       </div>
 
       {/* Nav list */}
-      <nav className="p-3 space-y-1 flex-1">
+      <nav aria-label="Dashboard sections" className="p-3 space-y-1 flex-1">
         {links.map(link => {
           const Icon = link.icon;
           return (
@@ -63,6 +68,7 @@ export const CustomerSidebar: React.FC = () => {
               key={link.path}
               to={link.path}
               end={link.exact}
+              onClick={onNavigate}
               className={({ isActive }) =>
                 `flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors ${
                   isActive

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { PageHero } from '../../components/common/PageHero';
 import { useToast } from '../../context/ToastContext';
 import { Button } from '../../components/common/Button';
 import { Input } from '../../components/common/Input';
@@ -29,18 +30,13 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
+    <>
+      <PageHero
+        eyebrow="Contact Us"
+        title="We are Here to Help"
+        subtitle="Have questions about booking a technician, verifying your business profile, or service availability in your area? Contact our Adama support team."
+      />
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-left">
-      <div className="max-w-2xl space-y-3">
-        <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
-          Contact Us
-        </span>
-        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          We are Here to Help
-        </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          Have questions about booking a technician, verifying your business profile, or service availability in your area? Contact our Adama support team.
-        </p>
-      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Contact Info Card */}
@@ -135,5 +131,6 @@ export const ContactPage: React.FC = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };

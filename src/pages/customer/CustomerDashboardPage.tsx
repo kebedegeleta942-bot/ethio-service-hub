@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { StatCard } from '../../components/common/StatCard';
+import { bucketSeries, dateRangeOf, deltaFromSeries } from '../../lib/trends';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
@@ -8,15 +10,15 @@ import { BookingRequestModal } from '../../components/booking/BookingRequestModa
 import { ReviewDialog } from '../../components/reviews/ReviewDialog';
 import { Provider, Booking } from '../../types';
 import { getStatusLabel } from '../../services/bookingService';
-import {
-  Calendar,
-  Clock,
-  CheckCircle2,
-  Heart,
-  ArrowRight,
-  MessageSquare,
-  MapPin,
-  Star
+import { 
+  Calendar, 
+  Clock, 
+  CheckCircle2, 
+  Heart, 
+  ArrowRight, 
+  MessageSquare, 
+  MapPin, 
+  Star 
 } from 'lucide-react';
 import { Button } from '../../components/common/Button';
 
@@ -30,14 +32,21 @@ export const CustomerDashboardPage: React.FC = () => {
 
   // Filter bookings for this customer
   const myBookings = bookings.filter(b => b.customerId === user?.id || b.customerId === 'user_cust_1');
-  const upcomingBookings = myBookings.filter(b =>
+  const upcomingBookings = myBookings.filter(b => 
     b.status === 'CONFIRMED' || b.status === 'ACCEPTED' || b.status === 'SCHEDULED' || b.status === 'IN_PROGRESS'
   );
   const pendingRequests = myBookings.filter(b => b.status === 'PENDING' || b.status === 'REQUESTED');
-  const completedBookings = myBookings.filter(b =>
+  const completedBookings = myBookings.filter(b => 
     b.status === 'COMPLETED' || b.status === 'PAYMENT_SETTLED_MANUALLY' || b.status === 'REVIEWED'
   );
   const favoriteProviders = providers.filter(p => p.isFavorite);
+
+  // Sparklines come from the customer's real booking dates (shared time axis)
+  const bookingRange = dateRangeOf(myBookings, b => b.createdAt);
+  const trend = (list: Booking[]) => bucketSeries(list, b => b.createdAt, { range: bookingRange });
+  const upcomingTrend = trend(upcomingBookings);
+  const pendingTrend = trend(pendingRequests);
+  const completedTrend = trend(completedBookings);
 
   // Recommended providers in Adama
   const recommendedProviders = providers.slice(0, 3);
@@ -61,61 +70,40 @@ export const CustomerDashboardPage: React.FC = () => {
         </p>
       </div>
 
-      {/* 4 Stat Overview Cards (Section 30) */}
+      {/* Stat overview cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Upcoming Jobs</span>
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center text-emerald-600">
-              <Calendar className="w-4 h-4" />
-            </div>
-          </div>
-          <p className="text-2xl font-black text-slate-900 dark:text-white tabular-nums">
-            {upcomingBookings.length}
-          </p>
-          <span className="text-[11px] text-slate-400">Confirmed on calendar</span>
-        </div>
-
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Pending Requests</span>
-            <div className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/40 flex items-center justify-center text-amber-600">
-              <Clock className="w-4 h-4" />
-            </div>
-          </div>
-          <p className="text-2xl font-black text-slate-900 dark:text-white tabular-nums">
-            {pendingRequests.length}
-          </p>
-          <span className="text-[11px] text-slate-400">Awaiting provider response</span>
-        </div>
-
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Completed Services</span>
-            <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/40 flex items-center justify-center text-blue-600">
-              <CheckCircle2 className="w-4 h-4" />
-            </div>
-          </div>
-          <p className="text-2xl font-black text-slate-900 dark:text-white tabular-nums">
-            {completedBookings.length}
-          </p>
-          <span className="text-[11px] text-slate-400">Past jobs finished</span>
-        </div>
-
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Favorite Providers</span>
-            <div className="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-950/40 flex items-center justify-center text-rose-500">
-              <Heart className="w-4 h-4" />
-            </div>
-          </div>
-          <p className="text-2xl font-black text-slate-900 dark:text-white tabular-nums">
-            {favoriteProviders.length}
-          </p>
-          <span className="text-[11px] text-slate-400">Saved professionals</span>
-        </div>
+        <StatCard
+          label="Upcoming Jobs"
+          value={upcomingBookings.length}
+          icon={Calendar}
+          tone="emerald"
+          hint="Confirmed on calendar"
+          spark={upcomingTrend}
+        />
+        <StatCard
+          label="Pending Requests"
+          value={pendingRequests.length}
+          icon={Clock}
+          tone="amber"
+          hint="Awaiting provider response"
+          spark={pendingTrend}
+        />
+        <StatCard
+          label="Completed Services"
+          value={completedBookings.length}
+          icon={CheckCircle2}
+          tone="blue"
+          hint="Past jobs finished"
+          spark={completedTrend}
+        />
+        <StatCard
+          label="Favorite Providers"
+          value={favoriteProviders.length}
+          icon={Heart}
+          tone="rose"
+          hint="Saved professionals"
+        />
       </div>
-
       {/* Upcoming / Active Bookings */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">

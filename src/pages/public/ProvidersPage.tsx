@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { PageHero } from '../../components/common/PageHero';
 import { useSearchParams } from 'react-router-dom';
 import { useData } from '../../context/DataContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -242,6 +243,12 @@ export const ProvidersPage: React.FC = () => {
   );
 
   return (
+    <>
+      <PageHero
+        eyebrow="Providers"
+        title="Find Verified Professionals Near You"
+        subtitle="Compare ratings, prices and experience, then send a service request directly."
+      />
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 text-left">
       {/* Top Search & Filter Bar */}
       <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
@@ -310,7 +317,7 @@ export const ProvidersPage: React.FC = () => {
               </button>
             )}
           </div>
-          <FilterControls />
+          {FilterControls()}
         </aside>
 
         {/* Right Results Grid */}
@@ -349,7 +356,7 @@ export const ProvidersPage: React.FC = () => {
         onClose={() => setMobileFilterOpen(false)}
         title="Filter Service Providers"
       >
-        <FilterControls />
+        {FilterControls()}
         <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
           <Button
             variant="primary"
@@ -368,5 +375,6 @@ export const ProvidersPage: React.FC = () => {
         provider={bookingProvider}
       />
     </div>
+    </>
   );
 };

@@ -1,16 +1,16 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import {
-  Home,
-  Search,
-  Calendar,
-  MessageSquare,
-  User,
-  LayoutDashboard,
-  Inbox,
-  Users,
-  Shield
+import { 
+  Home, 
+  Search, 
+  Calendar, 
+  MessageSquare, 
+  User, 
+  LayoutDashboard, 
+  Inbox, 
+  Users, 
+  Shield 
 } from 'lucide-react';
 
 export const MobileNav: React.FC = () => {
@@ -45,7 +45,7 @@ export const MobileNav: React.FC = () => {
   }
 
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 py-1.5 px-2">
+    <nav aria-label="Quick navigation" className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 py-1.5 px-2">
       <div className="flex items-center justify-around max-w-md mx-auto">
         {items.map(item => {
           const Icon = item.icon;
@@ -54,6 +54,7 @@ export const MobileNav: React.FC = () => {
             <Link
               key={item.label}
               to={item.path}
+              aria-current={isActive ? 'page' : undefined}
               className={`flex flex-col items-center justify-center py-1 px-2 min-w-[56px] rounded-lg transition-colors ${
                 isActive
                   ? 'text-emerald-700 dark:text-emerald-400 font-bold'
@@ -66,6 +67,6 @@ export const MobileNav: React.FC = () => {
           );
         })}
       </div>
-    </div>
+    </nav>
   );
 };

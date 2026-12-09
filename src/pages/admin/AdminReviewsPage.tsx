@@ -27,16 +27,16 @@ export const AdminReviewsPage: React.FC = () => {
 
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
-          <table className="w-full text-xs text-left">
+          <table className="table-modern w-full text-xs text-left">
             <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 uppercase tracking-wider font-semibold">
               <tr>
-                <th className="py-3 px-4">Customer</th>
-                <th className="py-3 px-4">Provider</th>
-                <th className="py-3 px-4">Rating</th>
-                <th className="py-3 px-4">Comment</th>
-                <th className="py-3 px-4">Date</th>
-                <th className="py-3 px-4 text-center">Status</th>
-                <th className="py-3 px-4 text-right">Moderation</th>
+                <th scope="col" className="py-3 px-4">Customer</th>
+                <th scope="col" className="py-3 px-4">Provider</th>
+                <th scope="col" className="py-3 px-4">Rating</th>
+                <th scope="col" className="py-3 px-4">Comment</th>
+                <th scope="col" className="py-3 px-4">Date</th>
+                <th scope="col" className="py-3 px-4 text-center">Status</th>
+                <th scope="col" className="py-3 px-4 text-right">Moderation</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">

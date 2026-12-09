@@ -6,16 +6,16 @@ import { ProviderServiceItem, PricingUnit } from '../../types';
 import { Modal } from '../../components/common/Modal';
 import { Button } from '../../components/common/Button';
 import { Input } from '../../components/common/Input';
-import {
-  Search,
-  CheckCircle2,
-  XCircle,
-  AlertCircle,
-  Sliders,
-  ShieldCheck,
-  Eye,
-  Clock,
-  MapPin,
+import { 
+  Search, 
+  CheckCircle2, 
+  XCircle, 
+  AlertCircle, 
+  Sliders, 
+  ShieldCheck, 
+  Eye, 
+  Clock, 
+  MapPin, 
   DollarSign,
   HelpCircle,
   Sparkles,
@@ -23,13 +23,13 @@ import {
 } from 'lucide-react';
 
 export const AdminServicesPage: React.FC = () => {
-  const {
-    providers,
-    platformRules,
-    updatePlatformRules,
-    approveProviderService,
-    rejectProviderService,
-    suspendProviderService
+  const { 
+    providers, 
+    platformRules, 
+    updatePlatformRules, 
+    approveProviderService, 
+    rejectProviderService, 
+    suspendProviderService 
   } = useData();
   const { formatCurrency } = useLanguage();
   const { addToast } = useToast();
@@ -61,7 +61,7 @@ export const AdminServicesPage: React.FC = () => {
 
   const filtered = allServices.filter(item => {
     const s = item.service;
-    const matchesSearch =
+    const matchesSearch = 
       s.name.toLowerCase().includes(search.toLowerCase()) ||
       item.providerName.toLowerCase().includes(search.toLowerCase()) ||
       s.category.toLowerCase().includes(search.toLowerCase());
@@ -214,15 +214,15 @@ export const AdminServicesPage: React.FC = () => {
           {/* Table */}
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
-              <table className="w-full text-xs text-left">
+              <table className="table-modern w-full text-xs text-left">
                 <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 uppercase tracking-wider font-semibold">
                   <tr>
-                    <th className="py-3 px-4">Service & Type</th>
-                    <th className="py-3 px-4">Provider</th>
-                    <th className="py-3 px-4">Estimated Range (ETB)</th>
-                    <th className="py-3 px-4">Unit / Terms</th>
-                    <th className="py-3 px-4 text-center">Status</th>
-                    <th className="py-3 px-4 text-right">Actions</th>
+                    <th scope="col" className="py-3 px-4">Service & Type</th>
+                    <th scope="col" className="py-3 px-4">Provider</th>
+                    <th scope="col" className="py-3 px-4">Estimated Range (ETB)</th>
+                    <th scope="col" className="py-3 px-4">Unit / Terms</th>
+                    <th scope="col" className="py-3 px-4 text-center">Status</th>
+                    <th scope="col" className="py-3 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">

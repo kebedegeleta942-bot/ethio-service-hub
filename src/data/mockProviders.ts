@@ -1,4 +1,7 @@
 import { Provider } from '../types';
+import heroImg from '../assets/images/hero_ethio_services_1790408452416.jpg';
+import electronicsImg from '../assets/images/service_electronics_1790408462371.jpg';
+import electricianImg from '../assets/images/service_electrician_1790408472374.jpg';
 
 export const mockProviders: Provider[] = [
   {
@@ -34,7 +37,7 @@ export const mockProviders: Provider[] = [
         id: 'port_1',
         title: 'Complete 3-Phase Residential Wiring',
         description: 'New G+2 villa wiring in Bole Sub-city, Adama including safety ground rod and distribution boards.',
-        imageUrl: '/src/assets/images/service_electrician_1790408472374.jpg',
+        imageUrl: electricianImg,
         category: 'electrical',
         dateCompleted: 'January 2026'
       },
@@ -42,7 +45,7 @@ export const mockProviders: Provider[] = [
         id: 'port_2',
         title: '5kVA Solar Hybrid Backup Installation',
         description: 'Installed 8 solar panels, lithium battery pack, and smart inverter for continuous medical clinic power.',
-        imageUrl: '/src/assets/images/service_electronics_1790408462371.jpg',
+        imageUrl: electronicsImg,
         category: 'electrical',
         dateCompleted: 'December 2025'
       },
@@ -50,7 +53,7 @@ export const mockProviders: Provider[] = [
         id: 'port_3',
         title: 'Industrial Circuit Breaker Upgrade',
         description: 'Replacement of faulty circuit breaker modules at a bakery facility along Wonji Road.',
-        imageUrl: '/src/assets/images/hero_ethio_services_1790408452416.jpg',
+        imageUrl: heroImg,
         category: 'electrical',
         dateCompleted: 'February 2026'
       }
@@ -124,7 +127,7 @@ export const mockProviders: Provider[] = [
         id: 'port_g1',
         title: '3,000L Overhead Water Tank & Booster Pump',
         description: 'Complete PVC & PPR pipe installation with automatic float switch for uninterrupted domestic supply.',
-        imageUrl: '/src/assets/images/hero_ethio_services_1790408452416.jpg',
+        imageUrl: heroImg,
         category: 'plumbing',
         dateCompleted: 'February 2026'
       },
@@ -132,7 +135,7 @@ export const mockProviders: Provider[] = [
         id: 'port_g2',
         title: 'Modern Bathroom Sanitary Reticulation',
         description: 'Concealed shower mixer and drainage installation in residential apartment.',
-        imageUrl: '/src/assets/images/service_electrician_1790408472374.jpg',
+        imageUrl: electricianImg,
         category: 'plumbing',
         dateCompleted: 'January 2026'
       }
@@ -195,7 +198,7 @@ export const mockProviders: Provider[] = [
         id: 'port_c1',
         title: 'G+1 Villa Post-Construction Sparkle Clean',
         description: 'Complete cement dust removal, window polishing, and tile scrubbing for a newly constructed residence.',
-        imageUrl: '/src/assets/images/hero_ethio_services_1790408452416.jpg',
+        imageUrl: heroImg,
         category: 'cleaning',
         dateCompleted: 'February 2026'
       }
@@ -258,7 +261,7 @@ export const mockProviders: Provider[] = [
         id: 'port_tech1',
         title: 'Micro-soldering iPhone Audio IC',
         description: 'Board-level trace repair for microphone & speaker failure.',
-        imageUrl: '/src/assets/images/service_electronics_1790408462371.jpg',
+        imageUrl: electronicsImg,
         category: 'phone-repair',
         dateCompleted: 'February 2026'
       }
@@ -321,7 +324,7 @@ export const mockProviders: Provider[] = [
         id: 'port_auto1',
         title: 'Toyota Corolla Suspension & Shock Absorber Rebuild',
         description: 'Complete replacement of worn front bushings, link rods, and shock absorbers for rough road durability.',
-        imageUrl: '/src/assets/images/hero_ethio_services_1790408452416.jpg',
+        imageUrl: heroImg,
         category: 'automotive',
         dateCompleted: 'January 2026'
       }
@@ -384,7 +387,7 @@ export const mockProviders: Provider[] = [
         id: 'port_w1',
         title: 'Modular Acrylic Kitchen Cabinetry',
         description: 'Contemporary white & wood grain kitchen unit with quartz top preparation area.',
-        imageUrl: '/src/assets/images/service_electrician_1790408472374.jpg',
+        imageUrl: electricianImg,
         category: 'carpentry',
         dateCompleted: 'January 2026'
       }
@@ -447,7 +450,7 @@ export const mockProviders: Provider[] = [
         id: 'port_ast1',
         title: 'Hand-Embroidered Golden Thread Bridal Habesha Dress',
         description: 'Custom woven pure shemma fabric with ornate tibeb embroidery for wedding celebration.',
-        imageUrl: '/src/assets/images/service_electronics_1790408462371.jpg',
+        imageUrl: electronicsImg,
         category: 'tailoring',
         dateCompleted: 'December 2025'
       }
@@ -510,7 +513,7 @@ export const mockProviders: Provider[] = [
         id: 'port_stem1',
         title: 'Grade 12 National Exam STEM Bootcamp',
         description: 'Intensive 6-week problem-solving workshop resulting in 95% pass rates for participants.',
-        imageUrl: '/src/assets/images/hero_ethio_services_1790408452416.jpg',
+        imageUrl: heroImg,
         category: 'tutoring',
         dateCompleted: 'July 2025'
       }

@@ -1,17 +1,19 @@
 import React, { useState } from 'react';
+import { StatCard } from '../../components/common/StatCard';
+import { bucketSeries, dateRangeOf, deltaFromSeries } from '../../lib/trends';
 import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { mockUsers } from '../../data/mockUsers';
-import {
-  Users,
-  Briefcase,
-  Calendar,
-  CheckCircle2,
-  ShieldCheck,
-  Wallet,
-  TrendingUp,
-  Clock,
+import { 
+  Users, 
+  Briefcase, 
+  Calendar, 
+  CheckCircle2, 
+  ShieldCheck, 
+  Wallet, 
+  TrendingUp, 
+  Clock, 
   ArrowUpRight,
   Sparkles,
   MapPin,
@@ -33,6 +35,18 @@ export const AdminDashboardPage: React.FC = () => {
   const { user } = useAuth();
   const { providers, bookings, verifications } = useData();
   const { formatCurrency } = useLanguage();
+
+  // Sparkline shapes come from the booking records (the headline numbers above are demo totals)
+  const bookingSpark = bucketSeries(bookings, b => b.createdAt);
+  const completedSpark = bucketSeries(
+    bookings.filter(b => b.status === 'COMPLETED' || b.status === 'PAYMENT_SETTLED_MANUALLY' || b.status === 'REVIEWED'),
+    b => b.createdAt
+  );
+  const revenueSpark = bucketSeries(
+    bookings.filter(b => b.status === 'COMPLETED' || b.status === 'PAYMENT_SETTLED_MANUALLY' || b.status === 'REVIEWED'),
+    b => b.createdAt,
+    { getValue: b => b.finalPrice || b.estimatedBudget }
+  );
 
   const [dateRange, setDateRange] = useState<'today' | 'this_week' | 'this_month' | 'custom'>('this_month');
 
@@ -163,135 +177,54 @@ export const AdminDashboardPage: React.FC = () => {
         </div>
       </div>
 
-      {/* SECTION 11 & 12: KPI CARDS */}
+      {/* KPI cards */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        {/* Total Users */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col justify-between space-y-3 transition-all hover:border-slate-300 dark:hover:border-slate-700">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-              Total Users
-            </span>
-            <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center">
-              <Users className="w-4 h-4" />
-            </div>
-          </div>
-          <div>
-            <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight tabular-nums">
-              {kpiData.users}
-            </div>
-            <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
-              <TrendingUp className="w-3 h-3 shrink-0" />
-              <span>{kpiData.usersGrowth}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Active Providers */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col justify-between space-y-3 transition-all hover:border-emerald-500/40">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-              Active Pros
-            </span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-              <Briefcase className="w-4 h-4" />
-            </div>
-          </div>
-          <div>
-            <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight tabular-nums">
-              {kpiData.providers}
-            </div>
-            <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
-              <TrendingUp className="w-3 h-3 shrink-0" />
-              <span>{kpiData.providersGrowth}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Total Bookings */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col justify-between space-y-3 transition-all hover:border-blue-500/40">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-              Total Bookings
-            </span>
-            <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-              <Calendar className="w-4 h-4" />
-            </div>
-          </div>
-          <div>
-            <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight tabular-nums">
-              {kpiData.bookings}
-            </div>
-            <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
-              <TrendingUp className="w-3 h-3 shrink-0" />
-              <span>{kpiData.bookingsGrowth}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Completed Services */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col justify-between space-y-3 transition-all hover:border-teal-500/40">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-              Completed
-            </span>
-            <div className="w-8 h-8 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 flex items-center justify-center">
-              <CheckCircle2 className="w-4 h-4" />
-            </div>
-          </div>
-          <div>
-            <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight tabular-nums">
-              {kpiData.completed}
-            </div>
-            <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
-              <TrendingUp className="w-3 h-3 shrink-0" />
-              <span>{kpiData.completedGrowth}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Pending Verification (Warm amber accent) */}
-        <div className="bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900/60 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col justify-between space-y-3 transition-all hover:border-amber-400">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider">
-              Verification
-            </span>
-            <div className="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-              <ShieldCheck className="w-4 h-4" />
-            </div>
-          </div>
-          <div>
-            <div className="text-2xl sm:text-3xl font-black text-amber-600 dark:text-amber-400 tracking-tight tabular-nums">
-              {kpiData.verifications}
-            </div>
-            <div className="flex items-center gap-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400 mt-1">
-              <Clock className="w-3 h-3 shrink-0" />
-              <span>{kpiData.verificationsStatus}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Platform Revenue (Warm gold/amber accent) */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col justify-between space-y-3 transition-all hover:border-emerald-500/40">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-              Revenue
-            </span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
-              <Wallet className="w-4 h-4" />
-            </div>
-          </div>
-          <div>
-            <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight tabular-nums">
-              {kpiData.revenue}
-            </div>
-            <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
-              <TrendingUp className="w-3 h-3 shrink-0" />
-              <span>{kpiData.revenueGrowth}</span>
-            </div>
-          </div>
-        </div>
+        <StatCard
+          label="Total Users"
+          value={kpiData.users}
+          icon={Users}
+          tone="slate"
+          delta={{ text: kpiData.usersGrowth, tone: 'up' }}
+        />
+        <StatCard
+          label="Active Pros"
+          value={kpiData.providers}
+          icon={Briefcase}
+          tone="emerald"
+          delta={{ text: kpiData.providersGrowth, tone: 'up' }}
+        />
+        <StatCard
+          label="Total Bookings"
+          value={kpiData.bookings}
+          icon={Calendar}
+          tone="blue"
+          delta={{ text: kpiData.bookingsGrowth, tone: 'up' }}
+          spark={bookingSpark}
+        />
+        <StatCard
+          label="Completed"
+          value={kpiData.completed}
+          icon={CheckCircle2}
+          tone="teal"
+          delta={{ text: kpiData.completedGrowth, tone: 'up' }}
+          spark={completedSpark}
+        />
+        <StatCard
+          label="Verification"
+          value={kpiData.verifications}
+          icon={ShieldCheck}
+          tone="amber"
+          delta={{ text: kpiData.verificationsStatus, tone: 'warn' }}
+        />
+        <StatCard
+          label="Revenue"
+          value={kpiData.revenue}
+          icon={Wallet}
+          tone="emerald"
+          delta={{ text: kpiData.revenueGrowth, tone: 'up' }}
+          spark={revenueSpark}
+        />
       </div>
-
       {/* SECTION 23: QUICK ACTIONS */}
       <AdminQuickActions />
 

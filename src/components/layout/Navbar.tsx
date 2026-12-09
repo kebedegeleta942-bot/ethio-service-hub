@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../context/ToastContext';
 import { LanguageSelector } from '../common/LanguageSelector';
 import { ThemeToggle } from '../common/ThemeToggle';
+import { BrandLogo } from '../common/BrandLogo';
 import { Menu, X, User as UserIcon, LayoutDashboard, LogOut, Shield, Briefcase, UserCheck } from 'lucide-react';
 import { UserRole } from '../../types';
 
@@ -16,6 +17,24 @@ export const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+  const userMenuRef = useRef<HTMLDivElement>(null);
+
+  // Close the account menu on Escape or when clicking elsewhere
+  useEffect(() => {
+    if (!userDropdownOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setUserDropdownOpen(false);
+    };
+    const onClick = (e: MouseEvent) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) setUserDropdownOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onClick);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onClick);
+    };
+  }, [userDropdownOpen]);
 
   const handleSwitchPersona = (role: UserRole | 'guest') => {
     switchRole(role);
@@ -53,30 +72,29 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <header className="sticky top-0 z-40 bg-white/85 dark:bg-slate-950/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800 transition-colors">
+      <div className="tricolor-bar" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Zone 1: Single text element wordmark with Ethiopian flag indicator */}
           <div className="flex items-center gap-3 shrink-0">
-            <Link to="/" className="flex items-center gap-2 group text-left">
-              <span className="text-xl">🇪🇹</span>
-              <span className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
-                ETHIO SERVICEHUB
-              </span>
+            <Link to="/" className="group" aria-label="Ethio ServiceHub home">
+              <BrandLogo />
             </Link>
           </div>
 
           {/* Zone 2: 4-5 clean text navigation links */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600 dark:text-slate-300">
+          <nav aria-label="Main" className="hidden md:flex items-center gap-1 text-sm font-semibold text-slate-600 dark:text-slate-300">
             {navLinks.map(link => {
               const isActive = location.pathname === link.path;
               return (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`transition-colors hover:text-emerald-700 dark:hover:text-emerald-400 ${
-                    isActive ? 'text-emerald-700 dark:text-emerald-400 font-bold border-b-2 border-emerald-600 pb-0.5' : ''
+                  className={`px-3 py-2 rounded-lg transition-colors hover:text-emerald-700 hover:bg-emerald-50 dark:hover:text-emerald-400 dark:hover:bg-emerald-950/40 ${
+                    isActive ? 'text-emerald-800 bg-emerald-50 dark:text-emerald-300 dark:bg-emerald-950/50 font-bold' : ''
                   }`}
+                  aria-current={isActive ? 'page' : undefined}
                 >
                   {link.label}
                 </Link>
@@ -90,9 +108,11 @@ export const Navbar: React.FC = () => {
             <ThemeToggle />
 
             {isAuthenticated && user ? (
-              <div className="relative">
+              <div className="relative" ref={userMenuRef}>
                 <button
                   onClick={() => setUserDropdownOpen(prev => !prev)}
+                  aria-haspopup="menu"
+                  aria-expanded={userDropdownOpen}
                   className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                   aria-label="User menu"
                 >
@@ -108,7 +128,7 @@ export const Navbar: React.FC = () => {
                 </button>
 
                 {userDropdownOpen && (
-                  <div
+                  <div 
                     className="absolute right-0 mt-2 w-52 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl py-2 z-50 text-left"
                     onClick={() => setUserDropdownOpen(false)}
                   >
@@ -116,7 +136,7 @@ export const Navbar: React.FC = () => {
                       <p className="text-xs font-bold text-slate-900 dark:text-white truncate">{user.name}</p>
                       <p className="text-xs text-slate-500 capitalize">{user.role}</p>
                     </div>
-
+                    
                     <Link
                       to={getDashboardPath()}
                       className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
@@ -201,7 +221,7 @@ export const Navbar: React.FC = () => {
                 </Link>
                 <Link
                   to="/register"
-                  className="px-4 py-2 text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg shadow-sm transition-colors whitespace-nowrap"
+                  className="px-4 py-2 text-xs font-bold text-white bg-linear-to-r from-emerald-700 to-emerald-600 hover:from-emerald-800 hover:to-emerald-700 rounded-lg shadow-md shadow-emerald-900/20 transition-all whitespace-nowrap"
                 >
                   {t('nav.register', 'Sign Up')}
                 </Link>
@@ -211,6 +231,8 @@ export const Navbar: React.FC = () => {
             {/* Mobile Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen(prev => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
               className="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
               aria-label="Toggle navigation menu"
             >
@@ -222,8 +244,8 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 space-y-3">
-          <nav className="flex flex-col space-y-2">
+        <div id="mobile-menu" className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 space-y-3">
+          <nav aria-label="Mobile" className="flex flex-col space-y-2">
             {navLinks.map(link => (
               <Link
                 key={link.path}

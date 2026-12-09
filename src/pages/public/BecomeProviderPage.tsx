@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { PageHero } from '../../components/common/PageHero';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
@@ -6,14 +7,14 @@ import { useToast } from '../../context/ToastContext';
 import { Button } from '../../components/common/Button';
 import { Input } from '../../components/common/Input';
 import { Select } from '../../components/common/Select';
-import {
-  Briefcase,
-  TrendingUp,
-  ShieldCheck,
-  Users,
-  CheckCircle2,
-  ArrowRight,
-  ArrowLeft
+import { 
+  Briefcase, 
+  TrendingUp, 
+  ShieldCheck, 
+  Users, 
+  CheckCircle2, 
+  ArrowRight, 
+  ArrowLeft 
 } from 'lucide-react';
 import { mockCities } from '../../data/mockCities';
 
@@ -81,19 +82,13 @@ export const BecomeProviderPage: React.FC = () => {
   };
 
   return (
+    <>
+      <PageHero
+        eyebrow="Partner With Us"
+        title="Grow Your Business With ServiceHub"
+        subtitle="Connect with households and businesses across Adama looking for certified electricians, mechanics, plumbers, carpenters, and technical experts."
+      />
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-left">
-      {/* Intro Hero Section (Section 36) */}
-      <div className="text-center max-w-2xl mx-auto space-y-4">
-        <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
-          Partner With Us
-        </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          Grow Your Business With ServiceHub
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          Connect with households and businesses across Adama looking for certified electricians, mechanics, plumbers, carpenters, and technical experts.
-        </p>
-      </div>
 
       {/* Value Proposition Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -403,5 +398,6 @@ export const BecomeProviderPage: React.FC = () => {
         )}
       </div>
     </div>
+    </>
   );
 };

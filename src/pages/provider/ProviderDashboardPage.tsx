@@ -1,4 +1,6 @@
 import React from 'react';
+import { StatCard } from '../../components/common/StatCard';
+import { bucketSeries, dateRangeOf, deltaFromSeries } from '../../lib/trends';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
@@ -6,16 +8,16 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../context/ToastContext';
 import { getStatusLabel } from '../../services/bookingService';
 import { Button } from '../../components/common/Button';
-import {
-  Inbox,
-  Calendar,
-  CheckCircle2,
-  Star,
-  Wallet,
-  ArrowRight,
-  Clock,
-  MapPin,
-  Check,
+import { 
+  Inbox, 
+  Calendar, 
+  CheckCircle2, 
+  Star, 
+  Wallet, 
+  ArrowRight, 
+  Clock, 
+  MapPin, 
+  Check, 
   X,
   TrendingUp
 } from 'lucide-react';
@@ -35,6 +37,15 @@ export const ProviderDashboardPage: React.FC = () => {
 
   // Compute total demo earnings in ETB
   const totalEarnings = completedJobs.reduce((sum, b) => sum + (b.finalPrice || b.estimatedBudget), 0) + 14500;
+
+  // Sparklines come from this provider's real booking dates (shared time axis)
+  const bookingRange = dateRangeOf(providerBookings, b => b.createdAt);
+  const trend = (list: typeof providerBookings, getValue?: (b: (typeof providerBookings)[number]) => number) =>
+    bucketSeries(list, b => b.createdAt, { range: bookingRange, getValue });
+  const requestsTrend = trend(pendingRequests);
+  const upcomingTrend = trend(upcomingJobs);
+  const completedTrend = trend(completedJobs);
+  const revenueTrend = trend(completedJobs, b => b.finalPrice || b.estimatedBudget);
 
   const handleAcceptRequest = (bookingId: string) => {
     updateBookingStatus(bookingId, 'CONFIRMED', 'Accepted by technician');
@@ -68,64 +79,53 @@ export const ProviderDashboardPage: React.FC = () => {
         </Link>
       </div>
 
-      {/* 5 Metric Cards (Section 39) */}
+      {/* Metric cards */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-1">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">New Requests</span>
-            <Inbox className="w-4 h-4 text-amber-500" />
-          </div>
-          <p className="text-2xl font-black text-slate-900 dark:text-white tabular-nums">
-            {pendingRequests.length}
-          </p>
-          <span className="text-[10px] text-amber-600 font-semibold">Requires response</span>
-        </div>
-
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-1">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Upcoming Jobs</span>
-            <Calendar className="w-4 h-4 text-emerald-600" />
-          </div>
-          <p className="text-2xl font-black text-slate-900 dark:text-white tabular-nums">
-            {upcomingJobs.length}
-          </p>
-          <span className="text-[10px] text-slate-400">Scheduled on calendar</span>
-        </div>
-
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-1">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Completed Jobs</span>
-            <CheckCircle2 className="w-4 h-4 text-blue-600" />
-          </div>
-          <p className="text-2xl font-black text-slate-900 dark:text-white tabular-nums">
-            {currentProvider.completedJobs}
-          </p>
-          <span className="text-[10px] text-emerald-600 font-semibold">Lifetime jobs done</span>
-        </div>
-
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-1">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Average Rating</span>
-            <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-          </div>
-          <p className="text-2xl font-black text-slate-900 dark:text-white tabular-nums">
-            {currentProvider.rating.toFixed(1)} ★
-          </p>
-          <span className="text-[10px] text-slate-400">From {currentProvider.reviewCount} reviews</span>
-        </div>
-
-        <div className="col-span-2 lg:col-span-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-1">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Total Revenue</span>
-            <Wallet className="w-4 h-4 text-emerald-600" />
-          </div>
-          <p className="text-2xl font-black text-slate-900 dark:text-white tabular-nums">
-            {formatCurrency(totalEarnings)}
-          </p>
-          <span className="text-[10px] text-emerald-600 font-semibold">+18% this month</span>
-        </div>
+        <StatCard
+          label="New Requests"
+          value={pendingRequests.length}
+          icon={Inbox}
+          tone="amber"
+          delta={pendingRequests.length > 0 ? { text: 'Requires response', tone: 'warn' } : undefined}
+          hint="No requests waiting"
+          spark={requestsTrend}
+        />
+        <StatCard
+          label="Upcoming Jobs"
+          value={upcomingJobs.length}
+          icon={Calendar}
+          tone="emerald"
+          hint="Scheduled on calendar"
+          spark={upcomingTrend}
+        />
+        <StatCard
+          label="Completed Jobs"
+          value={currentProvider.completedJobs}
+          icon={CheckCircle2}
+          tone="blue"
+          hint="Lifetime jobs done"
+          spark={completedTrend}
+        />
+        <StatCard
+          label="Average Rating"
+          value={currentProvider.rating}
+          decimals={1}
+          suffix=" ★"
+          icon={Star}
+          tone="amber"
+          hint={`From ${currentProvider.reviewCount} reviews`}
+        />
+        <StatCard
+          className="col-span-2 lg:col-span-1"
+          label="Total Revenue"
+          value={formatCurrency(totalEarnings)}
+          icon={Wallet}
+          tone="emerald"
+          delta={deltaFromSeries(revenueTrend, 'vs prior period')}
+          hint="Completed jobs + prior earnings"
+          spark={revenueTrend}
+        />
       </div>
-
       {/* Recent Requests Section (Section 39) */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">

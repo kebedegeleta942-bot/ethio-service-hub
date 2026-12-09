@@ -2,13 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useData } from '../../context/DataContext';
 import { useLanguage } from '../../context/LanguageContext';
-import {
-  Calendar,
-  ExternalLink,
-  Eye,
-  Clock,
-  CheckCircle2,
-  AlertCircle,
+import { 
+  Calendar, 
+  ExternalLink, 
+  Eye, 
+  Clock, 
+  CheckCircle2, 
+  AlertCircle, 
   XCircle,
   HelpCircle
 } from 'lucide-react';
@@ -97,25 +97,25 @@ export const RecentBookingsCard: React.FC = () => {
 
       {/* Table Container */}
       <div className="overflow-x-auto -mx-6 px-6">
-        <table className="w-full text-xs text-left">
+        <table className="table-modern w-full text-xs text-left">
           <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 uppercase tracking-wider font-semibold border-y border-slate-100 dark:border-slate-800">
             <tr>
-              <th className="py-3 px-3">Booking ID</th>
-              <th className="py-3 px-3">Customer</th>
-              <th className="py-3 px-3">Provider</th>
-              <th className="py-3 px-3">Service</th>
-              <th className="py-3 px-3">City</th>
+              <th scope="col" className="py-3 px-3">Booking ID</th>
+              <th scope="col" className="py-3 px-3">Customer</th>
+              <th scope="col" className="py-3 px-3">Provider</th>
+              <th scope="col" className="py-3 px-3">Service</th>
+              <th scope="col" className="py-3 px-3">City</th>
               {/* Mandatory: Must be labeled Estimated Price */}
-              <th className="py-3 px-3">Estimated Price</th>
-              <th className="py-3 px-3 text-center">Status</th>
-              <th className="py-3 px-3">Scheduled Date</th>
-              <th className="py-3 px-3 text-right">Actions</th>
+              <th scope="col" className="py-3 px-3">Estimated Price</th>
+              <th scope="col" className="py-3 px-3 text-center">Status</th>
+              <th scope="col" className="py-3 px-3">Scheduled Date</th>
+              <th scope="col" className="py-3 px-3 text-right">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
             {recent.map(bk => {
-              const estValue = bk.estimatedBudget
-                ? `ETB ${bk.estimatedBudget.toLocaleString()}`
+              const estValue = bk.estimatedBudget 
+                ? `ETB ${bk.estimatedBudget.toLocaleString()}` 
                 : (bk.finalPrice ? `ETB ${bk.finalPrice.toLocaleString()}` : 'ETB 600–1,200');
 
               return (

@@ -4,6 +4,9 @@ import { AdminHeader } from '../components/admin/AdminHeader';
 import { AdminSidebar } from '../components/layout/AdminSidebar';
 import { RoleSwitcher } from '../components/common/RoleSwitcher';
 import { useAuth } from '../context/AuthContext';
+import { SkipLink } from '../components/common/SkipLink';
+import { PageTransition } from '../components/common/PageTransition';
+import { MobileSidebarDrawer } from '../components/layout/MobileSidebarDrawer';
 
 export const AdminLayout: React.FC = () => {
   const { user, isAuthenticated } = useAuth();
@@ -25,11 +28,12 @@ export const AdminLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50/70 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
+      <SkipLink />
       {/* Active Persona Switcher */}
       <RoleSwitcher />
 
       {/* Admin Top Navigation */}
-      <AdminHeader
+      <AdminHeader 
         onToggleMobileSidebar={() => setMobileDrawerOpen(prev => !prev)}
         isSidebarCollapsed={isSidebarCollapsed}
       />
@@ -43,29 +47,25 @@ export const AdminLayout: React.FC = () => {
           />
         </div>
 
-        {/* Mobile Sidebar Drawer Modal */}
-        {mobileDrawerOpen && (
-          <div className="md:hidden fixed inset-0 z-50 flex">
-            {/* Backdrop */}
-            <div
-              className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
-              onClick={() => setMobileDrawerOpen(false)}
-            />
-            {/* Drawer */}
-            <div className="relative z-10 w-64 h-full">
-              <AdminSidebar
-                isCollapsed={false}
-                isMobileDrawer={true}
-                onCloseMobileDrawer={() => setMobileDrawerOpen(false)}
-              />
-            </div>
-          </div>
-        )}
+        {/* Mobile Sidebar Drawer */}
+        <MobileSidebarDrawer
+          isOpen={mobileDrawerOpen}
+          onClose={() => setMobileDrawerOpen(false)}
+          label="Admin menu"
+        >
+          <AdminSidebar
+            isCollapsed={false}
+            isMobileDrawer={true}
+            onCloseMobileDrawer={() => setMobileDrawerOpen(false)}
+          />
+        </MobileSidebarDrawer>
 
         {/* Main Content Area */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-x-hidden min-w-0">
+        <main id="main-content" tabIndex={-1} className="flex-1 p-4 sm:p-6 lg:p-8 overflow-x-hidden min-w-0 focus:outline-none">
           <div className="max-w-7xl mx-auto">
-            <Outlet />
+            <PageTransition>
+              <Outlet />
+            </PageTransition>
           </div>
         </main>
       </div>
